@@ -20,11 +20,6 @@ export const Layout = () => {
         <Col xxl={12}>
           <Outlet />
         </Col>
-        <Col xxl={12}>
-          <footer>
-
-          </footer>
-        </Col>
       </Row>
     </Container>
   );

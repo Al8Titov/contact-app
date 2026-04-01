@@ -19,7 +19,7 @@ export const ContactCard = memo<ContactCardProps>(({
     }, withLink
   }) => {
     return (
-      <Card key={id}>
+      <Card>
         <Card.Img variant="top" src={photo} />
         <Card.Body>
           <Card.Title>

@@ -1,5 +1,4 @@
 import React, {memo, useEffect, useState} from 'react';
-import {CommonPageProps} from './types';
 import {Col, Row} from 'react-bootstrap';
 import {useParams} from 'react-router-dom';
 import {ContactDto} from 'src/types/dto/ContactDto';
@@ -7,25 +6,25 @@ import {GroupContactsDto} from 'src/types/dto/GroupContactsDto';
 import {GroupContactsCard} from 'src/components/GroupContactsCard';
 import {Empty} from 'src/components/Empty';
 import {ContactCard} from 'src/components/ContactCard';
+import {useAppSelector} from 'src/store';
 
-export const GroupPage = memo<CommonPageProps>(({
-  contactsState,
-  groupContactsState
-}) => {
+export const GroupPage = memo(() => {
   const {groupId} = useParams<{ groupId: string }>();
+  const contactsState = useAppSelector((state) => state.contacts);
+  const groupContactsState = useAppSelector((state) => state.groups);
   const [contacts, setContacts] = useState<ContactDto[]>([]);
   const [groupContacts, setGroupContacts] = useState<GroupContactsDto>();
 
   useEffect(() => {
-    const findGroup = groupContactsState[0].find(({id}) => id === groupId);
+    const findGroup = groupContactsState.find(({id}) => id === groupId);
     setGroupContacts(findGroup);
     setContacts(() => {
       if (findGroup) {
-        return contactsState[0].filter(({id}) => findGroup.contactIds.includes(id))
+        return contactsState.filter(({id}) => findGroup.contactIds.includes(id));
       }
       return [];
     });
-  }, [groupId]);
+  }, [groupId, contactsState, groupContactsState]);
 
   return (
     <Row className="g-4">
