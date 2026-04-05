@@ -1,4 +1,4 @@
-import React, {memo} from 'react';
+import {memo} from 'react';
 import {Col, ListGroup, Row} from 'react-bootstrap';
 import {Link} from 'react-router-dom';
 
@@ -16,8 +16,6 @@ export const Breadcrumbs = memo<BreadcrumbsProps>(({
           <ListGroup.Item> <Link to={'/'}>Home</Link> </ListGroup.Item>
           {pathNames.map((name, index) => {
             const routeTo = `/${pathNames.slice(0, index + 1).join('/')}`;
-
-            // Определяем, является ли текущий элемент последним в списке
             const isLast = index === pathNames.length - 1;
 
             return (
