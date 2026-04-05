@@ -1,9 +1,17 @@
-import {applyMiddleware, createStore, AnyAction} from 'redux';
-import {thunk, ThunkMiddleware} from 'redux-thunk';
-import {appReducer, AppState} from './reducers/appReducer';
+import {configureStore} from '@reduxjs/toolkit';
+import {setupListeners} from '@reduxjs/toolkit/query';
+import {contactsApi} from './api/contactsApi';
+import {favoritesReducer} from './slices/favoritesSlice';
 
-const thunkMiddleware: ThunkMiddleware<AppState, AnyAction> = thunk;
+export const store = configureStore({
+  reducer: {
+    [contactsApi.reducerPath]: contactsApi.reducer,
+    favorites: favoritesReducer
+  },
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat(contactsApi.middleware)
+});
 
-export const store = createStore(appReducer, applyMiddleware(thunkMiddleware));
+setupListeners(store.dispatch);
 
-export type RootState = AppState;
+export type RootState = ReturnType<typeof store.getState>;

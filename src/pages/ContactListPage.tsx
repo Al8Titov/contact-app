@@ -1,13 +1,13 @@
-import React, {memo, useEffect, useState} from 'react';
+import {memo, useEffect, useState} from 'react';
 import {Col, Row} from 'react-bootstrap';
 import {ContactCard} from 'src/components/ContactCard';
 import {FilterForm, FilterFormValues} from 'src/components/FilterForm';
-import {useAppSelector} from 'src/store';
+import {useGetContactsQuery, useGetGroupsQuery} from 'src/store';
 import {ContactDto} from 'src/types/dto/ContactDto';
 
 export const ContactListPage = memo(() => {
-  const contactsFromStore = useAppSelector((state) => state.contacts);
-  const groupsFromStore = useAppSelector((state) => state.groups);
+  const {data: contactsFromStore = []} = useGetContactsQuery();
+  const {data: groupsFromStore = []} = useGetGroupsQuery();
   const [contacts, setContacts] = useState<ContactDto[]>(contactsFromStore);
 
   useEffect(() => {

@@ -1,14 +1,14 @@
-import React, {FC, useEffect, useState} from 'react';
+import {FC, useEffect, useState} from 'react';
 import {Col, Row} from 'react-bootstrap';
 import {useParams} from 'react-router-dom';
 import {ContactDto} from 'src/types/dto/ContactDto';
 import {ContactCard} from 'src/components/ContactCard';
 import {Empty} from 'src/components/Empty';
-import {useAppSelector} from 'src/store';
+import {useGetContactsQuery} from 'src/store';
 
 export const ContactPage: FC = () => {
   const {contactId} = useParams<{ contactId: string }>();
-  const contacts = useAppSelector((state) => state.contacts);
+  const {data: contacts = []} = useGetContactsQuery();
   const [contact, setContact] = useState<ContactDto>();
 
   useEffect(() => {

@@ -1,3 +1,0 @@
-export const LOAD_INITIAL_REQUEST = 'LOAD_INITIAL_REQUEST' as const;
-export const LOAD_INITIAL_SUCCESS = 'LOAD_INITIAL_SUCCESS' as const;
-export const LOAD_INITIAL_FAILURE = 'LOAD_INITIAL_FAILURE' as const;

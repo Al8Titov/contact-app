@@ -1,24 +1,34 @@
-import React, {useEffect} from 'react';
 import './MainApp.scss';
 import {Alert, Container, Spinner, ThemeProvider} from 'react-bootstrap';
 import {BrowserRouter, Route, Routes} from 'react-router-dom';
 import {Layout} from 'src/components/Layout';
 import {ContactListPage, GroupPage, ContactPage, FavoritListPage, GroupListPage} from 'src/pages';
-import {loadInitialData, useAppDispatch, useAppSelector} from 'src/store';
+import {useGetContactsQuery, useGetGroupsQuery} from 'src/store';
 
 const themeProps = {
   breakpoints: ['xxxl', 'xxl', 'xl', 'lg', 'md', 'sm', 'xs', 'xxs'],
   minBreakpoint: 'xxs'
 };
 
-export const MainApp = () => {
-  const dispatch = useAppDispatch();
-  const isLoading = useAppSelector((state) => state.isLoading);
-  const error = useAppSelector((state) => state.error);
+function getQueryErrorMessage(error: unknown): string {
+  if (typeof error === 'object' && error !== null && 'data' in error) {
+    const data = (error as {data: unknown}).data;
+    if (typeof data === 'string') {
+      return data;
+    }
+  }
+  if (typeof error === 'object' && error !== null && 'message' in error) {
+    return String((error as {message: unknown}).message);
+  }
+  return 'Не удалось загрузить данные';
+}
 
-  useEffect(() => {
-    dispatch(loadInitialData());
-  }, [dispatch]);
+export const MainApp = () => {
+  const {isLoading: contactsLoading, error: contactsError} = useGetContactsQuery();
+  const {isLoading: groupsLoading, error: groupsError} = useGetGroupsQuery();
+
+  const isLoading = contactsLoading || groupsLoading;
+  const error = contactsError || groupsError;
 
   if (isLoading) {
     return (
@@ -36,7 +46,7 @@ export const MainApp = () => {
     return (
       <ThemeProvider {...themeProps}>
         <Container className="py-3">
-          <Alert variant="danger">{error}</Alert>
+          <Alert variant="danger">{getQueryErrorMessage(error)}</Alert>
         </Container>
       </ThemeProvider>
     );

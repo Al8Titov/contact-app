@@ -1,10 +1,10 @@
-import React, {memo} from 'react';
+import {memo} from 'react';
 import {Col, Row} from 'react-bootstrap';
 import {GroupContactsCard} from 'src/components/GroupContactsCard';
-import {useAppSelector} from 'src/store';
+import {useGetGroupsQuery} from 'src/store';
 
 export const GroupListPage = memo(() => {
-  const groupContactsList = useAppSelector((state) => state.groups);
+  const {data: groupContactsList = []} = useGetGroupsQuery();
 
   return (
     <Row xxl={4}>

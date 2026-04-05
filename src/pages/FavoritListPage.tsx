@@ -1,17 +1,15 @@
-import React, {memo, useEffect, useState} from 'react';
+import {memo, useMemo} from 'react';
 import {Col, Row} from 'react-bootstrap';
 import {ContactCard} from 'src/components/ContactCard';
-import {ContactDto} from 'src/types/dto/ContactDto';
-import {useAppSelector} from 'src/store';
+import {useAppSelector, useGetContactsQuery} from 'src/store';
 
 export const FavoritListPage = memo(() => {
   const favoriteContactsState = useAppSelector((state) => state.favorites);
-  const contactsState = useAppSelector((state) => state.contacts);
-  const [contacts, setContacts] = useState<ContactDto[]>([]);
-
-  useEffect(() => {
-    setContacts(() => contactsState.filter(({id}) => favoriteContactsState.includes(id)));
-  }, [contactsState, favoriteContactsState]);
+  const {data: contactsState = []} = useGetContactsQuery();
+  const contacts = useMemo(
+    () => contactsState.filter(({id}) => favoriteContactsState.includes(id)),
+    [contactsState, favoriteContactsState]
+  );
 
   return (
     <Row xxl={4} className="g-4">
