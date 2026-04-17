@@ -1,4 +1,4 @@
-import React, {memo} from 'react';
+import {memo} from 'react';
 import {ContactDto} from 'src/types/dto/ContactDto';
 import {Card, ListGroup} from 'react-bootstrap';
 import {Link} from 'react-router-dom';
@@ -19,7 +19,7 @@ export const ContactCard = memo<ContactCardProps>(({
     }, withLink
   }) => {
     return (
-      <Card key={id}>
+      <Card>
         <Card.Img variant="top" src={photo} />
         <Card.Body>
           <Card.Title>

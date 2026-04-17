@@ -1,17 +1,17 @@
-import React, {memo, useEffect, useState} from 'react';
-import {CommonPageProps} from './types';
+import {useMemo} from 'react';
 import {Col, Row} from 'react-bootstrap';
+import {observer} from 'mobx-react-lite';
 import {ContactCard} from 'src/components/ContactCard';
-import {ContactDto} from 'src/types/dto/ContactDto';
+import {useAppSelector, useGetContactsQuery} from 'src/store';
 
-export const FavoritListPage = memo<CommonPageProps>(({
-  favoriteContactsState,
-  contactsState
-}) => {
-  const [contacts, setContacts] = useState<ContactDto[]>([])
-  useEffect(() => {
-    setContacts(() => contactsState[0].filter(({id}) => favoriteContactsState[0].includes(id)));
-  }, [contactsState, favoriteContactsState])
+export const FavoritListPage = observer(() => {
+  const favoriteContactsState = useAppSelector((state) => state.favorites);
+  const {data: contactsState = []} = useGetContactsQuery();
+  const contacts = useMemo(
+    () => contactsState.filter(({id}) => favoriteContactsState.includes(id)),
+    [contactsState, favoriteContactsState]
+  );
+
   return (
     <Row xxl={4} className="g-4">
       {contacts.map((contact) => (
@@ -21,4 +21,4 @@ export const FavoritListPage = memo<CommonPageProps>(({
       ))}
     </Row>
   );
-})
+});
