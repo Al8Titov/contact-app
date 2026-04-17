@@ -1,6 +1,7 @@
 import './MainApp.scss';
 import {Alert, Container, Spinner, ThemeProvider} from 'react-bootstrap';
 import {BrowserRouter, Route, Routes} from 'react-router-dom';
+import {observer} from 'mobx-react-lite';
 import {Layout} from 'src/components/Layout';
 import {ContactListPage, GroupPage, ContactPage, FavoritListPage, GroupListPage} from 'src/pages';
 import {useGetContactsQuery, useGetGroupsQuery} from 'src/store';
@@ -23,7 +24,7 @@ function getQueryErrorMessage(error: unknown): string {
   return 'Не удалось загрузить данные';
 }
 
-export const MainApp = () => {
+export const MainApp = observer(() => {
   const {isLoading: contactsLoading, error: contactsError} = useGetContactsQuery();
   const {isLoading: groupsLoading, error: groupsError} = useGetGroupsQuery();
 
@@ -72,4 +73,4 @@ export const MainApp = () => {
       </BrowserRouter>
     </ThemeProvider>
   );
-};
+});

@@ -1,11 +1,12 @@
-import {memo, useEffect, useState} from 'react';
+import {useEffect, useState} from 'react';
 import {Col, Row} from 'react-bootstrap';
+import {observer} from 'mobx-react-lite';
 import {ContactCard} from 'src/components/ContactCard';
 import {FilterForm, FilterFormValues} from 'src/components/FilterForm';
 import {useGetContactsQuery, useGetGroupsQuery} from 'src/store';
 import {ContactDto} from 'src/types/dto/ContactDto';
 
-export const ContactListPage = memo(() => {
+export const ContactListPage = observer(() => {
   const {data: contactsFromStore = []} = useGetContactsQuery();
   const {data: groupsFromStore = []} = useGetGroupsQuery();
   const [contacts, setContacts] = useState<ContactDto[]>(contactsFromStore);

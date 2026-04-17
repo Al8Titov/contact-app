@@ -1,6 +1,7 @@
-import {memo, useEffect, useState} from 'react';
+import {useEffect, useState} from 'react';
 import {Col, Row} from 'react-bootstrap';
 import {useParams} from 'react-router-dom';
+import {observer} from 'mobx-react-lite';
 import {ContactDto} from 'src/types/dto/ContactDto';
 import {GroupContactsDto} from 'src/types/dto/GroupContactsDto';
 import {GroupContactsCard} from 'src/components/GroupContactsCard';
@@ -8,7 +9,7 @@ import {Empty} from 'src/components/Empty';
 import {ContactCard} from 'src/components/ContactCard';
 import {useGetContactsQuery, useGetGroupsQuery} from 'src/store';
 
-export const GroupPage = memo(() => {
+export const GroupPage = observer(() => {
   const {groupId} = useParams<{ groupId: string }>();
   const {data: contactsState = []} = useGetContactsQuery();
   const {data: groupContactsState = []} = useGetGroupsQuery();

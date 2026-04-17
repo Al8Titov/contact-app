@@ -1,8 +1,7 @@
 import {render, screen} from '@testing-library/react';
-import {Provider} from 'react-redux';
 import contactsFixture from 'src/__data__/contacts.json';
 import groupsFixture from 'src/__data__/group-contacts.json';
-import {store} from 'src/store';
+import {StoreProvider} from 'src/store';
 import {MainApp} from './MainApp';
 
 function requestUrl(input: RequestInfo | URL): string {
@@ -37,9 +36,9 @@ beforeEach(() => {
 
 test('renders app title after data load', async () => {
   render(
-    <Provider store={store}>
+    <StoreProvider>
       <MainApp />
-    </Provider>
+    </StoreProvider>
   );
   const title = await screen.findByText(/Книга контактов/i);
   expect(title).toBeInTheDocument();

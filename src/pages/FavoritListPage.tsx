@@ -1,9 +1,10 @@
-import {memo, useMemo} from 'react';
+import {useMemo} from 'react';
 import {Col, Row} from 'react-bootstrap';
+import {observer} from 'mobx-react-lite';
 import {ContactCard} from 'src/components/ContactCard';
 import {useAppSelector, useGetContactsQuery} from 'src/store';
 
-export const FavoritListPage = memo(() => {
+export const FavoritListPage = observer(() => {
   const favoriteContactsState = useAppSelector((state) => state.favorites);
   const {data: contactsState = []} = useGetContactsQuery();
   const contacts = useMemo(

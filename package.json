@@ -10,7 +10,6 @@
     "@types/node": "16.18.25",
     "@types/react": "18.2.74",
     "@types/react-dom": "18.2.1",
-    "@types/react-redux": "^7.1.34",
     "bootstrap": "5.2.3",
     "formik": "2.2.9",
     "react": "18.2.0",
@@ -27,11 +26,6 @@
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
-  },
-  "jest": {
-    "transformIgnorePatterns": [
-      "/node_modules/(?!(@reduxjs/toolkit|@standard-schema)/)"
-    ]
   },
   "eslintConfig": {
     "extends": [
@@ -52,7 +46,7 @@
     ]
   },
   "dependencies": {
-    "@reduxjs/toolkit": "^2.11.2",
-    "react-redux": "^9.2.0"
+    "mobx": "^6.15.0",
+    "mobx-react-lite": "^4.1.1"
   }
 }

@@ -1,4 +1,7 @@
-export {store} from './store';
-export type {RootState} from './store';
-export {useAppSelector} from './hooks';
-export {useGetContactsQuery, useGetGroupsQuery} from './api/contactsApi';
+export {StoreProvider} from './StoreProvider';
+export {
+  useAppSelector,
+  useGetContactsQuery,
+  useGetGroupsQuery
+} from './hooks';
+export type {RootState} from './hooks';

@@ -1,9 +1,9 @@
-import {memo} from 'react';
 import {Col, Row} from 'react-bootstrap';
+import {observer} from 'mobx-react-lite';
 import {GroupContactsCard} from 'src/components/GroupContactsCard';
 import {useGetGroupsQuery} from 'src/store';
 
-export const GroupListPage = memo(() => {
+export const GroupListPage = observer(() => {
   const {data: groupContactsList = []} = useGetGroupsQuery();
 
   return (
